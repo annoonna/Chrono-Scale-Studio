@@ -1,0 +1,71 @@
+[
+  {
+    "id": "noten",
+    "title": "Deine erste MIDI-Note",
+    "category": "Pianoroll",
+    "track": "freya",
+    "steps": [
+      [
+        "MIDI-Clip öffnen",
+        "Doppelklicke im Arranger auf einen MIDI-Clip.",
+        "Unten öffnet sich die Pianoroll."
+      ],
+      [
+        "3  ·  Stift wählen",
+        "Klicke ins Raster, um eine Note zu setzen.",
+        "Ziehe beim Einzeichnen nach rechts für einen längeren Ton."
+      ],
+      [
+        "1  ·  Zeiger wählen",
+        "Ziehe den rechten Rand, um die Länge zu ändern.",
+        "Mit Alt bewegst du die Kante frei vom Raster."
+      ]
+    ]
+  },
+  {
+    "id": "tonart",
+    "title": "In der Tonart bleiben",
+    "category": "Scale Lock",
+    "track": "nacht",
+    "steps": [
+      [
+        "Tonart öffnen",
+        "Öffne das Tonartmenü in der Pianoroll.",
+        "Hier zeigt der Knopf D Äolisch (Moll) an."
+      ],
+      [
+        "Root und Scale",
+        "Wähle D als Grundton und Äolisch als Skala.",
+        "Aktiviere »Scale Lock aktiv«. Die Punkte zeigen die Tonleiter."
+      ],
+      [
+        "Snap oder Reject",
+        "Snap rückt neue Töne in die Tonart.",
+        "Reject verwirft unpassende Töne. Alt und Pfeil hoch rückt eine Note weiter."
+      ]
+    ]
+  },
+  {
+    "id": "schnitt",
+    "title": "Audio präzise schneiden",
+    "category": "Audio-Editor",
+    "track": "glut",
+    "steps": [
+      [
+        "Audio-Clip öffnen",
+        "Doppelklicke im Arranger auf die Aufnahme.",
+        "Wähle im Audio-Editor links die Schere."
+      ],
+      [
+        "Schnitt vorbereiten",
+        "Bewege die Schere an die gewünschte Stelle.",
+        "Weiß zeigt das Raster an, Gelb einen Anschlag."
+      ],
+      [
+        "Schnitt setzen",
+        "Ein Klick trennt den Clip an der Markierung.",
+        "Umschalt und Klick schneidet genau an der Maus. Strg+Z macht es rückgängig."
+      ]
+    ]
+  }
+]

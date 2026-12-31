@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChronoScaleStudio – Freie Musikproduktion für Linux</title>
+<meta name="description" content="Die freie Digital Audio Workstation für Linux entdecken. Mit einer Audio-Engine in Rust, Pianoroll, Saitenwerk, kurzen Videotutorials und Downloads.">
+<meta name="theme-color" content="#070707"><link rel="icon" href="./assets/rose.png">
+<link rel="preload" href="./assets/inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#studio">Zum Inhalt</a>
+<header><div class="wrap topbar">
+<a class="brand" href="#studio" aria-label="ChronoScaleStudio Startseite"><span class="emblem" aria-hidden="true"></span><span>ChronoScale<span class="gold">Studio</span></span></a>
+<nav id="menu" aria-label="Hauptnavigation">
+<a class="active" href="#studio">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#tutorials">Tutorials</a><a href="#community">Community</a>
+</nav>
+<div class="end"><a class="git" href="https://github.com/annoonna/Chrono-Scale-Studio" aria-label="GitHub-Projekt" title="GitHub-Projekt" data-icon="github"></a>
+<a class="button primary small" href="#downloads"><i data-icon="download"></i>Downloads</a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen" data-icon="menu"></button></div>
+</div></header>
+<main>
+<section id="studio" class="hero">
+<div class="wrap stage">
+<div class="portrait"><img src="./assets/freya.webp" alt="Freya spielt auf ihrer goldenen Harfe über einer glühenden roten Rose." fetchpriority="high" width="1300" height="1200"><canvas width="760" height="715" aria-hidden="true" id="blossom"></canvas></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="intro">
+<div class="eyebrow"><span class="mini-wave" aria-hidden="true"></span>Digital Audio Workstation</div>
+<h1>ChronoScale<br><span>Studio</span></h1>
+<p>Dein freies Musikstudio für Linux. Nimm Audio auf, schreibe Melodien und mische deine Tracks.</p>
+<div class="actions"><a class="button primary" href="#downloads"><i data-icon="download"></i>Kostenlos laden</a>
+<button class="button outline" id="watch"><i data-icon="playCircle"></i>Tutorial ansehen</button></div>
+</div>
+<button id="roseToggle" aria-pressed="false" title="Die Rose aus ChronoScaleStudio zeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 19Q3 18 2 7Q9 8 12 16Q15 8 22 7Q21 18 12 19ZM7 9Q8 5 12 2Q16 5 17 9M12 19v3"/></svg>Die Rose</button>
+<button class="motion" title="Animation anhalten" aria-label="Animation anhalten" data-icon="pause"></button>
+</div>
+<div class="wrap">
+<div class="player" aria-label="Musikbeispiele" role="group">
+<audio id="sound" preload="none" src="./assets/freya.mp3"></audio>
+<div class="song"><img id="cover" src="./assets/freya.webp" width="60" height="60" alt=""><div><strong id="track" aria-live="polite">Freyas Erwachen</strong><span id="credit">Demo-Track · 84 BPM</span></div></div>
+<div class="transport"><button id="prev" data-icon="prev" aria-label="Vorheriger Titel"></button><button id="play" data-icon="play" aria-label="Abspielen"></button><button id="next" data-icon="next" aria-label="Nächster Titel"></button></div>
+<div class="timeline"><time id="elapsed">0:00</time><div class="seek"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="25" value="0" step="0.05" aria-label="Wiedergabeposition"></div><time id="length">0:25</time></div>
+<div class="volume"><button id="mute" data-icon="speaker" aria-label="Stummschalten"></button><input id="volume" type="range" min="0" max="1" value=".75" step=".01" aria-label="Lautstärke"></div>
+<a id="midi" class="midi" href="./assets/freya.mid" download title="MIDI-Datei des Stücks herunterladen" aria-label="MIDI-Datei des Stücks herunterladen"><i data-icon="file"></i>MIDI</a>
+</div><div id="audioError" role="status"></div>
+</div>
+</section>
+<section class="block" id="funktionen">
+<div class="wrap">
+<div class="kicker">Funktionen</div>
+<h2>Im Studio</h2>
+<div class="feature">
+<div><div class="choices" id="choices" role="group" aria-label="Studioansicht wählen"></div>
+<p id="description" aria-live="polite"></p>
+<button class="textAction" id="expand"><i data-icon="zoom"></i>Ansicht vergrößern</button></div>
+<button type="button" class="shot" aria-label="Abbildung vergrößern"><img id="screen" src="./assets/rahmen_ueberblick.png" alt="ChronoScaleStudio im Überblick" loading="lazy"></button>
+</div>
+<div class="lab"><div><div class="kicker">Zum Ausprobieren</div><h3>Wie klingt Scale Lock?</h3>
+<p>Spiel die Tasten in D-Moll. Bei „Snap“ rücken fremde Töne in die Tonart. „Reject“ lässt sie stumm.</p>
+<div id="modes" class="switch" role="group" aria-label="Tonart-Sperre"><button aria-pressed="false">Aus</button><button aria-pressed="true">Snap</button><button aria-pressed="false">Reject</button></div></div>
+<div><div class="keys" id="keys" role="group" aria-label="Klaviatur"></div><div class="rosenote"><canvas width="160" height="160" id="keyRose" aria-hidden="true"></canvas><div><strong>Die Rose hört mit.</strong><div class="readout" id="played" role="status">Probiere das Fis neben dem F.</div></div></div></div>
+</div></div></section>
+<section class="block" id="tutorials">
+<div class="wrap">
+<div class="kicker">Lernen</div><div class="titleRow"><h2>Kurz-Tutorials</h2>
+<label class="search"><i data-icon="search"></i><input id="find" type="search" aria-label="Tutorials durchsuchen" placeholder="Tutorial suchen"></label></div>
+<div class="videos" id="videos"></div><p id="noVideo" hidden>Kein Treffer. Probiere „MIDI“, „Tonart“ oder „Audio“.</p>
+</div></section>
+<section class="block" id="downloads"><div class="wrap">
+<div class="kicker">Linux · GPL v3 oder später</div><h2>Downloads</h2>
+<p>Wähle ein fertiges Paket für dein Studio oder teste die neuesten Änderungen in einem eigenen Ordner.</p>
+<div class="tabs" role="group" aria-label="Downloadbereich">
+<button aria-pressed="true" data-channel="release"><i data-icon="package"></i>Fertige Pakete</button>
+<button aria-pressed="false" data-channel="test"><i data-icon="flask"></i>Zwischenstände</button>
+<button aria-pressed="false" data-channel="media"><i data-icon="file"></i>Material</button>
+</div>
+<div id="catalog" aria-live="polite"></div><p id="storageStatus" role="status"></p>
+<details><summary>Installation unter Linux</summary>
+<p>Du brauchst einen Linux-Desktop, Bash, Rust mit Cargo, Python 3 mit PyQt6 und eine funktionierende Audioausgabe. Plane für den ersten Build mehrere GB freien Platz und eine Internetverbindung ein.</p>
+<ol><li>Lade das gewünschte Paket herunter und entpacke es in einen neuen Ordner.</li><li>Öffne dort ein Terminal. Lies die README und installiere die benötigten Systempakete.</li><li>Starte das Programm mit <code>./start_daw.sh</code>. Für das neue Rust-Fenster verwende <code>./start_daw.sh --rahmen</code>.</li></ol>
+<a class="textAction" href="https://github.com/annoonna/Chrono-Scale-Studio#readme">Installationsanleitung auf GitHub</a></details>
+</div></section>
+<section class="block" id="community"><div class="wrap community">
+<div><div class="kicker">Community</div><h2>Mach mit.</h2><p>Du hast eine Idee oder bist auf einen Fehler gestoßen? Beschreibe uns auf GitHub, was du gemacht hast und welche Version du nutzt.</p>
+<div class="actions"><a class="button outline" href="https://github.com/annoonna/Chrono-Scale-Studio/issues"><i data-icon="github"></i>Idee oder Fehler melden</a></div></div>
+<div><h3>Häufige Fragen</h3>
+<details><summary>Was bedeutet „freie DAW“?</summary><p>ChronoScaleStudio steht unter der GNU GPL Version 3 oder später. Du kannst den Quellcode untersuchen, verändern und unter den Bedingungen der Lizenz weitergeben.</p><a class="textAction" href="https://github.com/annoonna/Chrono-Scale-Studio/blob/main/LICENSE">Zur Lizenz</a></details>
+<details><summary>Läuft das ganze Studio bereits in Rust?</summary><p>Die Audio-Engine läuft in Rust. Die bisherige PyQt6-Oberfläche zieht Schritt für Schritt um. Das neue Fenster „Rahmen“ entsteht mit egui. Derzeit werden noch beide Umgebungen benötigt.</p></details>
+<details><summary>Welche Plug-ins kann ich nutzen?</summary><p>Das Projekt unterstützt VST2, VST3, CLAP, LV2 und LADSPA, abhängig von den installierten Komponenten und den jeweiligen Plug-ins. Saitenwerk und SwarmSynth gehören zum Studio.</p></details>
+<details><summary>Wie prüfe ich eine ZIP?</summary><p>Für direkt hochgeladene Pakete findest du im Eintrag einen SHA-256-Wert. Führe im Download-Ordner <code>sha256sum DATEINAME.zip</code> mit dem tatsächlichen Dateinamen aus und vergleiche die vollständige Ausgabe vor dem Entpacken.</p></details></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<a class="brand" href="#studio"><span class="emblem" aria-hidden="true"></span><span>ChronoScale<span class="gold">Studio</span></span></a>
+<a href="https://github.com/annoonna/Chrono-Scale-Studio">GitHub</a>
+<a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a>
+<button id="admin" hidden><i data-icon="upload"></i>Redaktion</button>
+</div></footer>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="modalBar"><h3 id="modalHeading"></h3><button data-icon="x" id="dismiss" aria-label="Schließen"></button></div><div id="content"></div></dialog>
+<div id="notice" role="status"></div>
+</body></html>
