@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000 line:2%
+Im Clip-Launcher steht jede Zeile für eine Spur.
+Jede Spalte ist eine Szene.
+
+00:00:06.000 --> 00:00:12.000 line:2%
+Ein Klick wählt den Clip aus.
+Erst mit dem Dreieck in der Zelle startest du ihn.
+
+00:00:12.000 --> 00:00:18.000 line:2%
+Stelle die Quantisierung auf einen Takt.
+Der nächste Clip wartet dann auf den Taktanfang.
+
+00:00:18.000 --> 00:00:24.000 line:2%
+Das Dreieck über der Spalte startet die ganze Szene.
+Mit Stop All beendest du die Wiedergabe.

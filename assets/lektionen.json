@@ -1,5 +1,330 @@
 [
   {
+    "id": "welle",
+    "title": "Die Welle im Clip verschieben",
+    "category": "Audio-Editor",
+    "track": "glut",
+    "steps": [
+      [
+        "Im Arranger",
+        "Öffne den Audioclip per Doppelklick.",
+        "Unten erscheint der Audio-Editor. Wähle dort den Zeiger."
+      ],
+      [
+        "Im Audio-Editor",
+        "Halte Alt und ziehe direkt auf der Welle.",
+        "Die Clipgrenzen bleiben stehen. Nur der Inhalt wandert."
+      ],
+      [
+        "Ohne Raster",
+        "Halte beim Ziehen zusätzlich Umschalt.",
+        "Links erklingt der Einsatz früher, rechts später."
+      ],
+      [
+        "Rückgängig",
+        "Mit Strg + Z nimmst du den letzten Zug zurück.",
+        "Die ursprüngliche Aufnahme bleibt unverändert."
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "welle.webp",
+    "spoken": true
+  },
+  {
+    "id": "muender",
+    "title": "Die drei Mundansichten",
+    "category": "Audio-Editor · Münder",
+    "track": "freya",
+    "steps": [
+      [
+        "Einschalten",
+        "Aktiviere zuerst „Tonhöhen“, dann „Mund“.",
+        "Starte die Wiedergabe. Die Lippen folgen der Stimme."
+      ],
+      [
+        "Darstellung wechseln",
+        "Klicke mit rechts auf „Mund“.",
+        "Jeder Rechtsklick wechselt zur nächsten der drei Ansichten."
+      ],
+      [
+        "Direkt auswählen",
+        "Öffne „Raster“ und dann „Mund zur Stimme“.",
+        "Wähle „Note und Mund“, um beides zusammen zu sehen."
+      ],
+      [
+        "Größe anpassen",
+        "Drehe das Mausrad über der Taste „Mund“.",
+        "Auch „Mundgröße“ im Rastermenü ändert nur die Darstellung."
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "muender.webp",
+    "spoken": true
+  },
+  {
+    "id": "launcher",
+    "title": "Clip-Launcher · Eine Szene starten",
+    "category": "Live",
+    "track": "glut",
+    "steps": [
+      [
+        "Orientierung",
+        "Öffne den Clip-Launcher mit befüllten Zellen.",
+        "Jede Zeile gehört zu einer Spur, jede Spalte zu einer Szene."
+      ],
+      [
+        "Einzelnen Clip starten",
+        "Klicke auf das Dreieck in der Zelle.",
+        "Ein Klick auf die Fläche wählt den Clip nur aus."
+      ],
+      [
+        "Im Takt wechseln",
+        "Stelle „Quantize“ auf „1 Bar“.",
+        "Starte den nächsten Clip. Er wartet bis zum Taktanfang."
+      ],
+      [
+        "Szenen spielen",
+        "Das Dreieck am Spaltenkopf startet die Szene.",
+        "Mit „Stop All“ stoppst du die laufenden Clips."
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "launcher.webp",
+    "spoken": true
+  },
+  {
+    "id": "swarm",
+    "title": "Swarm Synth · Horizon Line",
+    "category": "Instrumente",
+    "track": "nacht",
+    "steps": [
+      [
+        "Preset-Browser",
+        "Klicke oben auf den Namen des Presets.",
+        "Starte zum Ausprobieren mit einer leeren Szene in Swarm Synth."
+      ],
+      [
+        "Suche",
+        "Gib „Horizon Line“ ins Suchfeld ein.",
+        "Wähle die Variante „Horizon Line — Origin“."
+      ],
+      [
+        "Klang laden",
+        "Klicke auf „Laden“ oder doppelt auf den Treffer.",
+        "Mit „Favorit“ markierst du den Klang für später."
+      ],
+      [
+        "Projekttempo",
+        "Teste das Preset bei 44 BPM.",
+        "Echo und Sequenzer folgen dem Tempo des ganzen Projekts."
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "swarm.webp",
+    "spoken": true
+  },
+  {
+    "id": "saitenwerk",
+    "title": "Saitenwerk · Nähe und Raum",
+    "category": "Instrumente",
+    "track": "freya",
+    "steps": [
+      [
+        "Flügelklang wählen",
+        "Klicke auf den Presetnamen in Saitenwerk.",
+        "Wähle „Brillant“ und darin „Morgenglanz“."
+      ],
+      [
+        "Mikrofone",
+        "Öffne „Mikros & Mix“.",
+        "Klicke auf „Aufstellungen“, um die Mikrofonpaare zu sehen."
+      ],
+      [
+        "Nah am Instrument",
+        "Wähle „Im Flügel (nah)“.",
+        "Spiele einen kurzen Akkord und achte auf den Anschlag."
+      ],
+      [
+        "Raum vergleichen",
+        "Wechsle zu „Saal (weit)“.",
+        "Spiele denselben Akkord gleich stark. Wie verändert sich der Ausklang?"
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "saitenwerk.webp",
+    "spoken": true
+  },
+  {
+    "id": "polarfaden",
+    "title": "Polarfaden · Von der Taste zur MIDI-Datei",
+    "category": "Instrumente",
+    "track": "freya",
+    "steps": [
+      [
+        "Eigenständige App",
+        "Wähle „Freyas Licht“ und stelle den Pegel leise.",
+        "Spiele D4, die erste weiße Taste rechts von C4."
+      ],
+      [
+        "Eine Idee entwickeln",
+        "Klicke auf „Wachsen“ oder drücke V.",
+        "Beobachte unten rechts, wie sich die Runden entwickeln."
+      ],
+      [
+        "Runde festhalten",
+        "Klicke in der goldenen Ansicht auf die Rose.",
+        "Die türkise Rose zeigt die fixierte Runde. X schaltet die Fixierung um."
+      ],
+      [
+        "Exportieren",
+        "Klicke auf „MIDI ernten“ oder drücke C.",
+        "Die Datei liegt im Ordner Exports. Esc stoppt bei geschlossenem Menü."
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "polarfaden.webp",
+    "spoken": true
+  },
+  {
+    "id": "stimmen",
+    "title": "Eine Gesangsnote stimmen",
+    "category": "Audio-Editor",
+    "track": "nacht",
+    "steps": [
+      [
+        "Einzelstimme",
+        "Öffne den Gesangsclip und klicke auf „Tonhöhen“.",
+        "Der Editor sucht die Noten. Eine einzelne Stimme eignet sich am besten."
+      ],
+      [
+        "Tonhöhe ändern",
+        "Ziehe die Mitte einer Note nach oben oder unten.",
+        "Sie rastet in der Tonart ein. Der Umriss zeigt die ursprüngliche Lage."
+      ],
+      [
+        "Fein stimmen",
+        "Halte Alt und ziehe die Note ein kleines Stück.",
+        "So bewegst du sie frei zwischen den Rasterlinien."
+      ],
+      [
+        "Vergleichen",
+        "Schalte beim Abspielen „Vorher“ ein und aus.",
+        "Eingeschaltet hörst du das Original, ausgeschaltet die Bearbeitung."
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "stimmen.webp",
+    "spoken": true
+  },
+  {
+    "id": "laute",
+    "title": "Laute lesen und Stimmen zuordnen",
+    "category": "Audio-Editor · Münder",
+    "track": "nacht",
+    "steps": [
+      [
+        "Lippen lesen",
+        "Spiele eine Gesangsstelle mit „Mund“ ab.",
+        "Beim A öffnen sich die Lippen weit. Beim I werden sie breit."
+      ],
+      [
+        "Auf die Form achten",
+        "Bei O und U runden sich die Lippen.",
+        "Beim M schließen sie sich. Die Anzeige verändert den Ton nicht."
+      ],
+      [
+        "Zuordnung ändern",
+        "Klicke mit rechts auf die gesungene Note.",
+        "Öffne „Mund“ und wähle die passende Stimme für den Abschnitt."
+      ],
+      [
+        "Zur Automatik zurück",
+        "Öffne an der Note erneut das Menü „Mund“.",
+        "„Automatisch erkennen“ hebt deine manuelle Zuordnung auf."
+      ]
+    ],
+    "duration": 24,
+    "starts": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "poster": "laute.webp",
+    "spoken": true
+  },
+  {
+    "id": "schnitt",
+    "title": "Audio präzise schneiden",
+    "category": "Audio-Editor",
+    "track": "glut",
+    "steps": [
+      [
+        "Audio-Clip öffnen",
+        "Doppelklicke im Arranger auf die Aufnahme.",
+        "Wähle im Audio-Editor links die Schere."
+      ],
+      [
+        "Schnitt vorbereiten",
+        "Bewege die Schere an die gewünschte Stelle.",
+        "Weiß zeigt das Raster an, Gelb einen Anschlag."
+      ],
+      [
+        "Schnitt setzen",
+        "Ein Klick trennt den Clip an der Markierung.",
+        "Umschalt und Klick schneidet genau an der Maus. Strg+Z macht es rückgängig."
+      ]
+    ],
+    "duration": 15,
+    "starts": [
+      0,
+      5,
+      10
+    ]
+  },
+  {
     "id": "noten",
     "title": "Deine erste MIDI-Note",
     "category": "Pianoroll",
@@ -20,6 +345,12 @@
         "Ziehe den rechten Rand, um die Länge zu ändern.",
         "Mit Alt bewegst du die Kante frei vom Raster."
       ]
+    ],
+    "duration": 15,
+    "starts": [
+      0,
+      5,
+      10
     ]
   },
   {
@@ -43,29 +374,12 @@
         "Snap rückt neue Töne in die Tonart.",
         "Reject verwirft unpassende Töne. Alt und Pfeil hoch rückt eine Note weiter."
       ]
-    ]
-  },
-  {
-    "id": "schnitt",
-    "title": "Audio präzise schneiden",
-    "category": "Audio-Editor",
-    "track": "glut",
-    "steps": [
-      [
-        "Audio-Clip öffnen",
-        "Doppelklicke im Arranger auf die Aufnahme.",
-        "Wähle im Audio-Editor links die Schere."
-      ],
-      [
-        "Schnitt vorbereiten",
-        "Bewege die Schere an die gewünschte Stelle.",
-        "Weiß zeigt das Raster an, Gelb einen Anschlag."
-      ],
-      [
-        "Schnitt setzen",
-        "Ein Klick trennt den Clip an der Markierung.",
-        "Umschalt und Klick schneidet genau an der Maus. Strg+Z macht es rückgängig."
-      ]
+    ],
+    "duration": 15,
+    "starts": [
+      0,
+      5,
+      10
     ]
   }
 ]

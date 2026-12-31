@@ -12,13 +12,25 @@ const mb=n=>(n/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})+' MiB'
 const toDate=s=>new Date(s).toLocaleDateString('de-DE',{timeZone:'Europe/Berlin'});
 const trackNames={freya:'Freyas Erwachen',glut:'Glutstrom',nacht:'Nachthimmel'};
 const posters={noten:'pianoroll_ueberblick.png',tonart:'tonhoehen_ueberblick.png',schnitt:'audio_ueberblick.png'};
+const topics=['Alle','Audio-Editor','Münder','Instrumente','Clip-Launcher','Pianoroll'];
+let topic='Alle';
+const stamp=secs=>Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+const normalizeLesson=v=>v.toLowerCase().replace(/seitenwerk/g,'saitenwerk').replace(/ü|ue/g,'u').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const topicsOf=l=>[l.title,l.category,l.notes,...(l.steps||[]).flat()].join(' ');
+const chapter=(l,i)=>l.starts?.[i]??i*5;
 function allLessons(){return [...lessons,...state.items.filter(x=>x.channel==='tutorial')]}
 function renderLessons(){
- const q=$('#find').value.trim().toLowerCase();
- const filtered=allLessons().filter(l=>[l.title,l.category,l.notes,...(l.steps||[]).flat()].join(' ').toLowerCase().includes(q));
- $('#videos').innerHTML=filtered.map((l,i)=>'<button class="lesson" data-video="'+i+'"><div class="thumb"><img loading="lazy" alt="" src="./assets/'+(posters[l.id]||'klang.webp')+'"><i>'+icon('play')+'</i><small>'+(l.steps?'0:15':esc(l.name.split('.').pop().toUpperCase()))+'</small></div><small>'+esc(l.category||'Studio')+'</small><strong>'+esc(l.title)+'</strong></button>').join('');
+ const q=$('#find').value.trim().split(/\s+/).map(normalizeLesson);
+ const filtered=allLessons().filter(l=>{
+  const hay=normalizeLesson(topicsOf(l));
+  return (topic==='Alle'||(l.category||'').includes(topic)||(topic==='Clip-Launcher'&&l.id==='launcher')||(topic==='Pianoroll'&&l.id==='tonart'))&&q.every(word=>hay.includes(word));
+ });
+ $('#videos').innerHTML=filtered.map((l,i)=>'<button class="lesson" data-video="'+i+'"><div class="thumb"><img loading="lazy" alt="" src="./assets/'+esc(l.poster||posters[l.id]||'klang.webp')+'"><i>'+icon('play')+'</i><small>'+(l.steps?stamp(l.duration||15):esc(l.name.split('.').pop().toUpperCase()))+'</small></div><small>'+esc(l.category||'Studio')+(l.spoken?' · Vertont':'')+'</small><strong>'+esc(l.title)+'</strong></button>').join('');
  all('[data-video]').forEach(b=>b.onclick=()=>watch(filtered[b.dataset.video]));
  $('#noVideo').hidden=!!filtered.length;
+ $('#noVideo').textContent=topic==='Alle'?'Kein Treffer. Probiere „MIDI“, „Tonart“ oder „Audio“.':'Kein Treffer in dieser Auswahl. Wähle „Alle“ oder ändere die Suche.';
+ $('#lessonCount').textContent=filtered.length+(filtered.length===1?' Video':' Videos');
+ all('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
 }
 function watch(l){
  if(!l){location.hash='tutorials';return}
@@ -26,14 +38,23 @@ function watch(l){
  const path=l.steps?'./assets/'+l.id+'.mp4':apiFile(l);
  const captions=l.steps?'<track label="Deutsch" srclang="de" kind="captions" src="./assets/'+l.id+'.vtt">':'';
  let html='<video controls playsinline preload="metadata" src="'+path+'">'+captions+'</video>';
- if(l.steps)html+='<ol>'+l.steps.map(([action,t,b],i)=>'<li><button class="gold" data-step="'+i+'">'+esc(action)+'</button> · '+esc(t)+' '+esc(b)+'</li>').join('')+'</ol>';
+ if(l.spoken)html+='<p class="voiceNote">Animierte Anleitung mit deutscher KI-Stimme. Du hörst „'+esc(trackNames[l.track])+'“ als Begleitmusik.</p>';
+ if(l.steps)html+='<ol class="chapters">'+l.steps.map(([action,t,b],i)=>'<li><button class="gold" data-step="'+i+'">'+stamp(chapter(l,i))+' · '+esc(action)+'</button> · '+esc(t)+' '+esc(b)+'</li>').join('')+'</ol>';
  else html+='<p>'+esc(l.notes)+'</p>';
- html+='<div class="btnrow">'+textLink(path+(l.steps?'':'?download=1'),'Video speichern')+(l.steps?textLink('./assets/'+l.track+'.mid','MIDI zur Musik','file'):'')+'</div>';
+ html+='<div class="btnrow">'+textLink(path+(l.steps?'':'?download=1'),'Video speichern')+(l.steps?textLink('./assets/'+l.id+'.vtt','Untertitel')+textLink('./assets/'+l.track+'.mid','MIDI zur Musik','file'):'')+'</div>';
  openDialog(l.title,html);
- const video=$('#content video');video.play().catch(()=>{});
- all('[data-step]').forEach(b=>b.onclick=()=>{video.currentTime=b.dataset.step*5;video.play().catch(()=>{})});
+ const video=$('#content video'),marks=all('[data-step]');
+ const play=()=>video.play().catch(()=>{});
+ const update=()=>marks.forEach((b,i)=>{
+  if(video.currentTime>=chapter(l,i)&&(i+1===marks.length||video.currentTime<chapter(l,i+1)))b.setAttribute('aria-current','step');
+  else b.removeAttribute('aria-current');
+ });
+ marks.forEach((b,i)=>b.onclick=()=>{video.currentTime=chapter(l,i);update();play()});
+ video.ontimeupdate=update;update();play();
 }
-$('#find').oninput=renderLessons;$('#watch').onclick=()=>watch(lessons[0]);
+$('#videos').insertAdjacentHTML('beforebegin','<div class="topicRow" role="group" aria-label="Thema wählen">'+topics.map(t=>'<button type="button" data-topic="'+t+'" aria-pressed="false">'+t+'</button>').join('')+'<span id="lessonCount" role="status"></span></div>');
+all('[data-topic]').forEach(b=>b.onclick=()=>{topic=b.dataset.topic;renderLessons()});
+$('#find').oninput=renderLessons;$('#watch').onclick=()=>watch(lessons.find(l=>l.id==='noten')||lessons[0]);
 function digest(sha){return sha?'<div class="digest">SHA-256 · '+esc(sha)+' <button data-copy="'+esc(sha)+'">Kopieren</button></div>':''}
 function row(x){
  const cat=x.channel==='release'?'TEAM_READY':x.channel==='test'?'Testpaket':x.name.split('.').pop().toUpperCase();
@@ -87,7 +108,7 @@ function legal(){
  if(!['impressum','datenschutz'].includes(k))return;
  let text=state.legal[k]||defaultLegal[k];
  if(k==='datenschutz'&&state.local&&!state.legal[k])text=text.split('\n\n')[0]+'\n\nDie lokale Redaktion speichert Inhalte auf diesem Rechner. Zur Veröffentlichung sind die Angaben nach Prüfung des gewählten Hostings zu vervollständigen.';
- openDialog(k==='impressum'?'Impressum':'Datenschutz','<p>'+esc(text)+'</p>'+(k==='impressum'?'<h4>Projekt und Lizenzen</h4><p><a href="'+project+'">annoonna auf GitHub</a> · DAW unter GPL v3 oder später. Schrift Inter unter <a href="./assets/OFL-Inter.txt">SIL OFL 1.1</a>. Die Abbildungen der Oberfläche stammen aus dem Projekt-Handbuch. Die Webfassung der Rose beruht auf dem Rust-Modul chronoscale_rose. <a href="./rose.js" download>Quelltext der Rose</a> · <a href="./assets/GPL-3.txt">GPL v3 oder später</a>.</p>':''));
+ openDialog(k==='impressum'?'Impressum':'Datenschutz','<p>'+esc(text)+'</p>'+(k==='impressum'?'<h4>Projekt und Lizenzen</h4><p><a href="'+project+'">annoonna auf GitHub</a> · DAW unter GPL v3 oder später. Schrift Inter unter <a href="./assets/OFL-Inter.txt">SIL OFL 1.1</a>. Die Tutorials verwenden Projektbilder, bereitgestellte Bildschirmaufnahmen und schematische Animationen. Die acht vertonten Anleitungen nutzen eine KI-Stimme. Die Webfassung der Rose beruht auf dem Rust-Modul chronoscale_rose. <a href="./rose.js" download>Quelltext der Rose</a> · <a href="./assets/GPL-3.txt">GPL v3 oder später</a>.</p>':''));
 }
 addEventListener('hashchange',()=>{if(!['#impressum','#datenschutz'].includes(location.hash)&&$('#modal').open)$('#modal').close();else legal()});
 async function data(){
