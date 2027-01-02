@@ -1,0 +1,22 @@
+Neu in 37: der Clip-Launcher allein im eigenen Fenster
+
+Wie gewünscht: der Launcher geht allein heraus, der Browser bleibt im Hauptfenster.
+
+Im Launcher oben ist der neue Knopf »Fenster«. Derselbe Weg: Rechtsklick auf den Reiter »Clip-Launcher«, dann »Allein in ein eigenes Fenster«.
+Der Launcher steht in seinem eigenen Fenster. Die Zone im Hauptfenster zeigt gleich den Browser.
+Das Fenster schiebst du frei (auch auf einen zweiten Bildschirm) und ziehst es so groß, wie du willst. Das Gitter füllt es.
+In der Kopfzeile des Fensters: »anheften« (bleibt im Vordergrund), »einrollen« (nur die Kopfzeile steht), »zurück« (wieder an seinen Reiter).
+Zurück geht auch vom Hauptfenster aus: Klick auf den Reiter »Clip-Launcher«, dort »Zurück in den Rahmen«.
+
+Das geht mit jedem Tab (Browser, Mischpult, Geräte …) über den Rechtsklick auf seinen Reiter. Die ganze Zone mit allen Reitern herauslösen geht weiter mit den drei Knöpfen oben rechts an der Zone.
+
+
+Eine Grenze: Das eigene Fenster merkt sich das Programm noch nicht über einen Neustart. Nach dem Start steht der Launcher wieder an seinem Reiter.
+
+Neu in 36: die Browser-Reste
+Die neue Spur und das Gerät darauf sind jetzt ein Schritt in »Rückgängig«: ein [Strg+Z], und beides ist weg.
+Die Plakette im Browser sagt vorher, was geschieht: »Ziel: neue Instrumentenspur« oder »Ziel: neue Audiospur«.
+Ein Gerät lässt sich auch in die Geräte-Zone unten ziehen; dort geschah bisher nichts.
+Was schon in 34 und 35 war
+35: Aus dem Browser entsteht die passende Spur, nichts landet mehr im Master (Doppelklick und Ziehen; Instrument, Noten-Effekt, Audio-Effekt, Audio-Datei).
+34: »▶ und der Editor unten« mit drei Weisen in »Optionen ▾« (Vorgabe: ▶ zeigt die Zelle nur, wenn der Editor schon offen ist), die Naht einer aufgenommenen Zelle ohne Knick, die Länge 8 statt 8,000000000000002.
