@@ -1,3 +1,5 @@
+https://chronoscalestudio.github.io/
+
 # ChronoScaleStudio
 
 **Eine freie Digital Audio Workstation (DAW) für Linux — von Py_DAW zu Rust.**
