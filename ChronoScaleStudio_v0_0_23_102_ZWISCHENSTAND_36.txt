@@ -1,0 +1,8 @@
+Neu in 36: aus dem Browser entsteht die passende Spur
+
+Nichts landet mehr im Master. Das gilt für Doppelklick und für Ziehen:
+
+Instrument oder Noten-Effekt, und keine Spur ist gewählt oder nur der Master: eine neue Instrumentenspur mit seinem Namen.
+Audio-Datei auf den Master oder unter die letzte Spur gezogen: eine neue Audiospur mit dem Namen der Datei, der Clip liegt darauf.
+Audio-Effekt: eine neue Audiospur, solange es außer dem Master keine Spur gibt. Gibt es schon Spuren und du hast den Master gewählt, kommt er auf die Summe; dann ist er als Summen-Effekt gemeint.
+Neu: Du kannst ein Gerät auch unter die letzte Spur ziehen. Bisher geschah dort nichts.
